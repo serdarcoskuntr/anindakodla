@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anında Kodla: yönetim paneli ve WhatsApp entegrasyonu</title>
+<meta name="description" content="Anında Kodla, küçük işletmeler için yönetim paneli ve WhatsApp entegrasyonu geliştirir. Müşterinize panelinizden yazın.">
+<link rel="canonical" href="https://anindakodla.com/">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="./">Anında Kodla</a>
+  <nav aria-label="Sayfa"><a href="#hizmetler">Hizmetler</a><a href="#surec">Nasıl çalışıyoruz</a><a href="#iletisim">İletişim</a></nav>
+</header>
+
+<main>
+<section class="giris">
+  <div class="soz">
+    <h1>Müşterinize panelinizden yazın, WhatsApp’ına düşsün.</h1>
+    <p>Anında Kodla, işletmeler için yönetim paneli ve WhatsApp entegrasyonu geliştirir. Siparişiniz, müşteriniz ve mesajlarınız aynı ekranda durur.</p>
+    <a class="dugme" href="mailto:inboneapp@gmail.com?subject=Panel%20hakk%C4%B1nda">E-posta gönderin</a>
+  </div>
+
+  <div class="sahne">
+    <form class="panel" id="panel">
+      <p class="baslik">Yönetim paneli</p>
+      <label for="mesaj">Ayşe Yılmaz’a mesaj</label>
+      <textarea id="mesaj" rows="3" maxlength="140">Merhaba Ayşe Hanım, siparişiniz hazır.</textarea>
+      <button>Gönder</button>
+    </form>
+    <div class="telefon">
+      <p class="baslik">Müşterinin telefonu</p>
+      <div class="mesajlar" id="mesajlar" aria-live="polite"><p class="gelen">Siparişim ne zaman hazır olur?</p></div>
+    </div>
+    <p class="not">Örnek ekran. Deneyin, gerçek mesaj gitmez.</p>
+  </div>
+</section>
+
+<section class="hizmetler" id="hizmetler">
+  <h2>İki iş yapıyoruz, ikisi birbirine bağlı</h2>
+  <div class="ikili">
+    <article>
+      <h3>Yönetim paneli</h3>
+      <p>Sipariş, müşteri, ürün ve içerik işlerinizi tarayıcıdan yürüttüğünüz, işinize göre hazırlanan bir panel. Bilgisayarda da telefonda da açılır.</p>
+    </article>
+    <article>
+      <h3>WhatsApp entegrasyonu</h3>
+      <p>Panelinizi WhatsApp’ın resmi işletme altyapısına bağlarız.</p>
+      <ul>
+        <li>Müşteri mesajlarını panelde görür ve yanıtlarsınız.</li>
+        <li>Onaylı şablonlarla bilgilendirme gönderirsiniz.</li>
+        <li>Mesajın iletildiğini ve okunduğunu takip edersiniz.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="surec" id="surec">
+  <h2>Nasıl çalışıyoruz</h2>
+  <ol>
+    <li><h3>İhtiyacınızı dinleriz</h3><p>Hangi işleri panelden yürütmek istediğinizi ve müşterilerinizle nasıl yazıştığınızı konuşuruz.</p></li>
+    <li><h3>Paneli hazırlarız</h3><p>Ekranları işinize göre kurar, örnek verilerle size gösteririz.</p></li>
+    <li><h3>Kendi hesabınıza bağlarız</h3><p>WhatsApp numarası ve Meta hesabı sizin adınıza olur. Mesaj ücretlerini doğrudan Meta’ya ödersiniz.</p></li>
+  </ol>
+  <p class="ilke">Yalnızca size yazan ya da sizden mesaj almayı kabul eden kişilere gönderim yapılacak sistemler kurarız. Toplu ve izinsiz mesaj gönderimi için çalışmayız.</p>
+</section>
+
+<section class="iletisim" id="iletisim">
+  <h2>Projenizi yazın</h2>
+  <p>Ne iş yaptığınızı ve panelden ne beklediğinizi birkaç cümleyle anlatmanız yeterli.</p>
+  <a class="eposta" href="mailto:inboneapp@gmail.com?subject=Panel%20hakk%C4%B1nda">inboneapp@gmail.com</a>
+  <p class="kimlik">Anında Kodla, Türkiye’de çalışan bağımsız bir yazılım geliştiricinin projesidir.</p>
+</section>
+</main>
+
+<footer>
+  <a href="gizlilik.html">Gizlilik</a>
+  <p>WhatsApp, Meta’nın tescilli markasıdır. Anında Kodla’nın Meta ile ortaklığı yoktur.</p>
+</footer>
+
+<script>
+document.getElementById('panel').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var kutu = document.getElementById('mesaj'), metin = kutu.value.trim();
+  if (!metin) { kutu.focus(); return; }
+  var liste = document.getElementById('mesajlar'), p = document.createElement('p');
+  p.className = 'giden';
+  p.textContent = metin;
+  liste.appendChild(p);
+  liste.scrollTop = liste.scrollHeight;
+  kutu.value = '';
+});
+</script>
+</body>
+</html>
