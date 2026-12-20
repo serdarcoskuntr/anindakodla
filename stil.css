@@ -1,0 +1,67 @@
+:root { --sari: #f7c83e; --mor: #2e1f5e; --beyaz: #fff; --leylak: #e9e4f5; --yesil: #cdeed3; --kenar: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--beyaz); color: var(--mor); font: 400 1.125rem/1.6 "Segoe UI", "Avenir Next", Roboto, "Helvetica Neue", sans-serif; }
+h1, h2, h3, .marka, .eposta { font-family: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; font-weight: 700; line-height: 1.08; text-wrap: balance; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--mor); outline-offset: 3px; }
+
+.ust { background: var(--sari); padding: 22px var(--kenar); display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; align-items: baseline; }
+.marka { font-size: 1.5rem; text-decoration: none; }
+.ust nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 1rem; }
+
+.giris { background: var(--sari); padding: clamp(28px, 5vw, 64px) var(--kenar) clamp(48px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 5vw, 80px); align-items: center; }
+.giris h1 { font-size: clamp(2.5rem, 5vw, 4.4rem); }
+.soz p { margin: 24px 0 32px; max-width: 46ch; }
+.dugme, .panel button { display: inline-block; background: var(--mor); color: var(--beyaz); border: 0; padding: 14px 24px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.dugme:hover, .panel button:hover { background: #45318a; }
+
+.sahne { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+.baslik { font-weight: 600; font-size: 1rem; }
+.panel { background: var(--beyaz); padding: 24px; display: grid; gap: 12px; margin-bottom: 48px; }
+.panel label { font-size: 1rem; }
+.panel textarea { width: 100%; font: inherit; font-size: 1rem; color: inherit; border: 2px solid var(--mor); padding: 10px; resize: none; }
+.panel button { justify-self: start; padding: 10px 20px; }
+.telefon { background: var(--mor); color: var(--beyaz); border-radius: 30px; padding: 22px 14px 14px; margin-left: -14px; position: relative; }
+.telefon .baslik { text-align: center; margin-bottom: 14px; }
+.mesajlar { background: var(--leylak); color: var(--mor); border-radius: 18px; height: 330px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.mesajlar p { padding: 9px 12px; font-size: .98rem; line-height: 1.4; max-width: 90%; overflow-wrap: anywhere; }
+.gelen { background: var(--yesil); align-self: flex-end; border-radius: 14px 14px 2px 14px; }
+.giden { background: var(--beyaz); align-self: flex-start; border-radius: 14px 14px 14px 2px; animation: dus .28s ease-out; }
+@keyframes dus { from { transform: translateX(-40px); opacity: 0; } }
+.not { grid-column: 1 / -1; margin-top: 16px; font-size: 1rem; }
+
+.hizmetler, .surec, .iletisim { padding: clamp(56px, 8vw, 112px) var(--kenar); }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+h3 { font-size: 1.55rem; margin-bottom: 12px; }
+.ikili { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.ikili p, .ikili li { max-width: 52ch; }
+.ikili ul { margin-top: 12px; padding-left: 1.1em; }
+
+.surec { background: var(--leylak); }
+.surec ol { margin-top: 44px; padding: 0; list-style: none; counter-reset: adim; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); }
+.surec li { counter-increment: adim; }
+.surec h3::before { content: counter(adim) ". "; }
+.ilke { margin-top: 48px; max-width: 68ch; font-weight: 600; }
+
+.iletisim p { max-width: 56ch; margin-top: 16px; }
+.eposta { display: inline-block; margin: 28px 0 12px; font-size: clamp(1.6rem, 5vw, 3.6rem); overflow-wrap: anywhere; text-decoration-thickness: 4px; text-decoration-color: var(--sari); }
+
+footer { background: var(--mor); color: var(--beyaz); padding: 28px var(--kenar); display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 1rem; }
+footer a:focus-visible { outline-color: var(--sari); }
+
+.metin { padding: 56px var(--kenar) 96px; max-width: 860px; }
+.metin h1 { font-size: 3rem; margin-bottom: 16px; }
+.metin h2 { font-size: 1.55rem; margin: 36px 0 10px; }
+
+@media (max-width: 900px) {
+  .giris, .ikili, .surec ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .sahne { grid-template-columns: 1fr; }
+  .panel { margin: 0; }
+  .telefon { margin: -10px 20px 0; }
+  .mesajlar { height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .giden { animation: none; } }
